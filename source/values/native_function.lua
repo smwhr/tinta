@@ -164,7 +164,8 @@ function NativeFunctionCall:CallType(parametersOfSingleType)
             local val2 = param2
 
             local resultVal = opForTypeObj(val1.value, val2.value)
-            return CreateValue(resultVal)
+            -- keep the operand type: a whole-valued Float result (0.5 * 2e7) must stay a Float
+            return CreateValue(resultVal, valType)
         else
             local resultVal = opForTypeObj(val1.value)
             if self.name == NativeFunctionCallName.Int then
