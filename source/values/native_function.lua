@@ -225,7 +225,12 @@ function GenerateNativeFunctionsIfNecessary()
         AddIntBinaryOp(NativeFunctionCallName.Add, function(x, y) return  x + y end)
         AddIntBinaryOp(NativeFunctionCallName.Subtract, function(x, y) return  x - y end)
         AddIntBinaryOp(NativeFunctionCallName.Multiply, function(x, y) return  x * y end)
-        AddIntBinaryOp(NativeFunctionCallName.Divide, function(x, y) return  math.floor(x / y) end)
+        -- C# int division truncates toward zero (-7 / 2 == -3), unlike math.floor
+        AddIntBinaryOp(NativeFunctionCallName.Divide, function(x, y)
+            local q = x / y
+            if q < 0 then return math.ceil(q) end
+            return math.floor(q)
+        end)
         AddIntBinaryOp(NativeFunctionCallName.Mod, function(x, y) return  x % y end)
         AddIntUnaryOp(NativeFunctionCallName.Negate, function(x) return  -x end)
 
