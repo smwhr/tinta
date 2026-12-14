@@ -227,12 +227,17 @@ function GenerateNativeFunctionsIfNecessary()
         AddIntBinaryOp(NativeFunctionCallName.Subtract, function(x, y) return  x - y end)
         AddIntBinaryOp(NativeFunctionCallName.Multiply, function(x, y) return  x * y end)
         -- C# int division truncates toward zero (-7 / 2 == -3), unlike math.floor
+        -- C# throws on integer division or modulo by zero; ink stories fail the same way
         AddIntBinaryOp(NativeFunctionCallName.Divide, function(x, y)
+            if y == 0 then error("ink: integer division by zero") end
             local q = x / y
             if q < 0 then return math.ceil(q) end
             return math.floor(q)
         end)
-        AddIntBinaryOp(NativeFunctionCallName.Mod, function(x, y) return  x % y end)
+        AddIntBinaryOp(NativeFunctionCallName.Mod, function(x, y)
+            if y == 0 then error("ink: integer modulo by zero") end
+            return x % y
+        end)
         AddIntUnaryOp(NativeFunctionCallName.Negate, function(x) return  -x end)
 
         AddIntBinaryOp(NativeFunctionCallName.Equal, function(x, y) return x == y end)

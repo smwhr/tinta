@@ -32,6 +32,10 @@ function ink.numberToString(val, valueType)
     if valueType == "Int" and val % 1 == 0 then
         return string.format("%d", val)
     end
+    -- .NET prints these special floats as words (float division by zero is not an error)
+    if val ~= val then return "NaN" end
+    if val == math.huge then return "Infinity" end
+    if val == -math.huge then return "-Infinity" end
     return string.upper(string.format("%.7g", val))
 end
 
