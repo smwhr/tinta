@@ -27,7 +27,7 @@ function IntValue:Cast(newType)
     end
 
     if newType == "String" then
-        return StringValue(tostring(self.value))
+        return StringValue(inkutils.numberToString(self.value))
     end
 
     self:BadCast(newType)

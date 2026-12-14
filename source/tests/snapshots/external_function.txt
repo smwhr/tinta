@@ -1,0 +1,68 @@
+Currently 0
+Continue ?
+
+1: Sure
+2: Stop here
+?> 
+Currently 0
+Continue ?
+
+1: Sure
+2: Stop here
+?> 
+Currently 0
+Continue ?
+
+1: Sure
+2: Stop here
+?> 
+Currently 0
+Continue ?
+
+1: Sure
+2: Stop here
+?> 
+Currently 0
+Continue ?
+
+1: Sure
+2: Stop here
+?> 
+Currently 0
+Continue ?
+
+1: Sure
+2: Stop here
+?> 
+Currently 0
+Continue ?
+
+1: Sure
+2: Stop here
+?> 
+Currently 0
+Continue ?
+
+1: Sure
+2: Stop here
+?> 
+Currently 0
+Continue ?
+
+1: Sure
+2: Stop here
+?> 
+Currently 0
+Continue ?
+
+1: Sure
+2: Stop here
+?> 
+Currently 0
+Continue ?
+
+1: Sure
+2: Stop here
+?> Quitting...
+DONE.
+

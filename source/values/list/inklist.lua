@@ -94,7 +94,8 @@ function InkList:orderedItems()
     table.sort(
         ordered, function(x, y)
             if x.Value == y.Value then
-                return x.Key.originName > x.Key.originName
+                -- ties are ordered by origin name, as in inkjs / inklecate
+                return x.Key.originName < y.Key.originName
             else
                 return x.Value < y.Value 
             end

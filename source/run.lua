@@ -3,11 +3,7 @@ package.path = '/?.lua;' .. package.path
 
 dump = import('libs/dump')
 
-if _VERSION == "Lua 5.1" then
-    compat = import("compat/lua51")
-else
-    compat = import("compat/lua54")
-end
+compat = import("compat/compat")
 
 function load_storyDefinition(storyDefinitionName)
     if storyDefinitionName:sub(#storyDefinitionName-3,#storyDefinitionName) == ".lua" then
