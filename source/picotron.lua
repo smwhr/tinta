@@ -45,7 +45,7 @@ end
 
 picotron = true
 dump = import('libs/dump')
-compat = import("compat/lua54")
+compat = import("compat/compat")
 Story = import("engine/story")
 
 return Story

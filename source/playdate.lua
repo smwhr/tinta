@@ -1,2 +1,2 @@
-compat = import("compat/lua54")
+compat = import("compat/compat")
 Story = import("engine/story")

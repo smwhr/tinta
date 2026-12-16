@@ -1,5 +1,10 @@
 function JTokenToRuntimeObject(token)
     if 'number' == type(token) then
+        -- Lua 5.1/LuaJIT has no integer subtype, so a fractional token is the only
+        -- way to tell a float literal apart from an int.
+        if token % 1 ~= 0 then
+            return FloatValue(token)
+        end
         return IntValue(token)
     end
         
@@ -182,7 +187,10 @@ end
 function JArrayToRuntimeObjList(jArray, skipLast)
     skipLast = skipLast or false
     local ObjList = {}
-    for i, jTok in pairs(jArray) do
+    -- numeric loop, not pairs(): pairs() order is unspecified and differs between
+    -- Lua 5.1, LuaJIT and 5.4 for arrays written with explicit [n] = keys.
+    for i = 1, #jArray do
+        local jTok = jArray[i]
         if not (i == #jArray and skipLast) then
             local runtimeObj = JTokenToRuntimeObject(jTok)
             if runtimeObj then

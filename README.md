@@ -8,6 +8,12 @@ tinta is fully compatible with the language (see missing features below for what
 
 Clone this repository and add the `tinta/source` directory to your project as `tinta`.
 
+## Compatibility
+
+tinta runs on LuaJIT 2.1 and Lua 5.1 (KOReader, LÖVE, LÖVE Potion) as well as Lua 5.4 (Playdate, Picotron). The runtime differences are handled by `compat/compat.lua`, which every entry point loads. It provides the bitwise helpers the engine uses, using `bit` on LuaJIT, native operators on Lua 5.3+, and a pure-Lua fallback on plain Lua 5.1. Number output matches ink: whole floats print without `.0`.
+
+Verified with LuaJIT 2.1, Lua 5.1.5 and Lua 5.4.6 on the stories in `source/tests`. LÖVE, KOReader and console targets have not been run here.
+
 ## Writing and compiling Ink
 
 tinta only implements a _runtime_ for ink, you will need to use a third party compiler (the original inklecate or the inkjs compiler) to compile your ink files to json. 
