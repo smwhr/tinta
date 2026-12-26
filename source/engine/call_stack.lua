@@ -17,7 +17,7 @@ function CallStack:Clone()
     
     newCopy.threads = {}
 
-    for _, otherThread in pairs(toCopy.threads) do
+    for _, otherThread in ipairs(toCopy.threads) do
         table.insert(newCopy.threads, otherThread:Copy())
     end
     
@@ -199,7 +199,7 @@ end
 function CallStack:save()
     local returnObject = {}
     local threads = {}
-    for _, thread in pairs(self.threads) do
+    for _, thread in ipairs(self.threads) do
         table.insert(threads, thread:save())
     end
     returnObject["threads"] = threads

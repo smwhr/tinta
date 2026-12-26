@@ -1,0 +1,17 @@
+Hello world!
+Count is 3.
+big
+once
+once
+once
+Visited 1 times. Turns since: 0.
+
+1: Again
+2: Finish
+?> Visited 1 times. Turns since: 1.
+
+1: Finish
+?> Done with 3.
+
+DONE.
+

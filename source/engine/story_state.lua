@@ -99,7 +99,7 @@ function StoryState:currentTags()
         self._currentTags = {}
         local inTag = false
         local sb = {}
-        for _, outputObj in pairs(self:outputStream()) do
+        for _, outputObj in ipairs(self:outputStream()) do
             if outputObj:is(ControlCommand) then
                 local controlCommand = outputObj
                 if controlCommand.value == ControlCommandType.BeginTag then
@@ -194,7 +194,7 @@ function StoryState:PushToOutputStream(obj)
     if text then
         local listText = TrySplittingHeadTailWhitespace(text)
         if listText ~= nil then
-            for _, textObj in pairs(listText) do
+            for _, textObj in ipairs(listText) do
                 self:PushToOutputStreamIndividual(textObj)
             end
             self:OutputStreamDirty()
@@ -834,10 +834,10 @@ function StoryState:CopyAndStartPatching()
     copy._currentFlow.name = self._currentFlow.name;
     copy._currentFlow.callStack = self:callStack():Clone()
 
-    for _, c in pairs(self._currentFlow._currentChoices) do
+    for _, c in ipairs(self._currentFlow._currentChoices) do
         table.insert(copy._currentFlow._currentChoices, c)
     end
-    for _, o in pairs(self._currentFlow.outputStream) do
+    for _, o in ipairs(self._currentFlow.outputStream) do
         table.insert(copy._currentFlow.outputStream, o)
     end
     copy:OutputStreamDirty()
@@ -852,12 +852,12 @@ function StoryState:CopyAndStartPatching()
     end
 
     if self:hasError() then
-        for _, e in pairs(self.currentErrors) do
+        for _, e in ipairs(self.currentErrors) do
             table.insert(copy.currentErrors, e)
         end
     end
     if self:hasWarning() then
-        for _, w in pairs(self.currentWarnings) do
+        for _, w in ipairs(self.currentWarnings) do
             table.insert(copy.currentWarnings, w)
         end
     end
@@ -866,7 +866,7 @@ function StoryState:CopyAndStartPatching()
     copy.variablesState.callStack = copy:callStack()
     copy.variablesState.patch = copy._patch;
 
-    for _, el in pairs(self.evaluationStack) do
+    for _, el in ipairs(self.evaluationStack) do
         table.insert(copy.evaluationStack, el)
     end
 

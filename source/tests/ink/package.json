@@ -1,0 +1,8 @@
+{
+  "name": "tinta-ink-tests",
+  "private": true,
+  "description": "Pinned ink compiler used to build the Lua test stories",
+  "dependencies": {
+    "inkjs": "2.4.0"
+  }
+}

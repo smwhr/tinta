@@ -631,8 +631,10 @@ function Story:PerformLogicAndFlowControl(contentObj)
                 end
 
                 self.state:PopFromOutputStream(outputCountConsumed)
+                -- fragments were collected from the end of the stream, so restore order
+                contentStackForTag = lume.reverse(contentStackForTag)
                 local sb = {}
-                for _,strVal in pairs(contentStackForTag) do
+                for _,strVal in ipairs(contentStackForTag) do
                     table.insert(sb, strVal.value)
                 end
                 local choiceTag = Tag(
@@ -833,19 +835,12 @@ function Story:PerformLogicAndFlowControl(contentObj)
                 local random = PRNG(resultSeed)
                 local nextRandom = random:next()
                 local listItemIndex = nextRandom % list:Count() + 1
-                local i = 0
-                local chosenKey = nil
-                local chosenValue = nil
-                for k, v in pairs(list._inner) do
-                    i = i+1
-                    if i == listItemIndex then
-                        chosenKey = k
-                        chosenValue = v
-                    end
-                end
+                -- orderedItems() gives a stable order; pairs() over the list
+                -- would make the chosen item depend on hash order
+                local chosen = list:orderedItems()[listItemIndex]
                 local randomItem = {
-                    Key = ListItem:fromSerializedKey(chosenKey),
-                    Value = chosenValue
+                    Key = chosen.Key,
+                    Value = chosen.Value
                 }
                 newList = InkList:FromOriginListName(randomItem.Key.originName, self)
                 newList:Add(randomItem.Key, randomItem.Value)

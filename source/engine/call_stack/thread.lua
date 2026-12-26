@@ -62,7 +62,7 @@ end
 function CallStackThread:Copy()
     local copy = CallStackThread()
     copy.threadIndex = self.threadIndex
-    for _,e in pairs(self.callStack) do
+    for _,e in ipairs(self.callStack) do
         table.insert(copy.callStack, e:Copy())
     end
     copy.previousPointer = self.previousPointer:Copy()
