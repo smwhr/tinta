@@ -1,0 +1,13 @@
+Hello
+ # tags: greeting
+Second line
+ # tags: one, two
+
+1: Pick me
+?> 
+ # tags: choice_tag
+Chose
+ # tags: after
+
+DONE.
+

@@ -1,0 +1,28 @@
+Start.
+
+1: Option A
+2: Option B
+?> You picked A (1).
+Start.
+
+1: Option A
+2: Option B
+?> 
+1: Option A
+2: Option B
+?> You picked B (11).
+Start.
+
+1: Option A
+2: Option B
+?> 
+1: Option A
+2: Option B
+?> You picked A (2).
+Start.
+
+1: Option A
+2: Option B
+?> Quitting...
+DONE.
+

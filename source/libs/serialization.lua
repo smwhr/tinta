@@ -19,6 +19,11 @@ function JTokenToRuntimeObject(token)
         if token == "\n" then
             return StringValue(token)
         end
+        -- Explicit float written as "1.0f" (ink's JSON form for float values,
+        -- which keeps a whole number from being read back as an int)
+        if string.match(token, "^%-?%d+%.%d+f$") then
+            return FloatValue(tonumber(string.sub(token, 1, -2)))
+        end
 
         if token == "<>" then
             return Glue()
