@@ -1,0 +1,1 @@
+return {["inkVersion"] = 21,["root"] = {{"ev","1.0f",2,"/","out","/ev","\n","ev","2.0f",4,"/","out","/ev","\n","ev",0.5,1,"+","out","/ev","\n","end",{"done",{["#n"] = "g-0"}},"TERM"},"done","TERM"},["listDefs"] = {}}

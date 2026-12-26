@@ -1,0 +1,51 @@
+name: converter
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  pwsh:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Convert sample with json_to_lua.ps1 (PowerShell 7)
+        shell: pwsh
+        run: |
+          .\json_to_lua.ps1 tests\converter\sample.json out.lua
+          $text = Get-Content out.lua -Raw
+          Write-Host $text
+          if ($text -notmatch '"1\.0f"') { throw "whole-number float was not converted" }
+          if ($text -match '[\[,]1\.0[,\]]') { throw "a bare 1.0 is still present" }
+          if ($text -notmatch '"\^text,2\.0,end"|"text,2\.0,end"') { throw "story text was changed" }
+
+  windows-powershell:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Convert sample with json_to_lua.ps1 (Windows PowerShell 5.1)
+        shell: powershell
+        run: |
+          .\json_to_lua.ps1 tests\converter\sample.json out.lua
+          $text = Get-Content out.lua -Raw
+          Write-Host $text
+          if ($text -notmatch '"1\.0f"') { throw "whole-number float was not converted" }
+          if ($text -match '[\[,]1\.0[,\]]') { throw "a bare 1.0 is still present" }
+          if ($text -notmatch '"\^text,2\.0,end"|"text,2\.0,end"') { throw "story text was changed" }
+
+  bash:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Convert sample with json_to_lua.sh
+        shell: bash
+        run: |
+          bash json_to_lua.sh tests/converter/sample.json out.lua
+          cat out.lua
+          grep -q '"1\.0f"' out.lua || { echo "whole-number float was not converted"; exit 1; }
+          if grep -Eq '[][,]1\.0[,]' out.lua; then echo "a bare 1.0 is still present"; exit 1; fi
+          grep -q '"\^text,2\.0,end"' out.lua || { echo "story text was changed"; exit 1; }
+          sudo apt-get update && sudo apt-get install -y lua5.1 lua5.4 luajit
+          for interp in lua5.1 luajit lua5.4; do
+            $interp -e 'assert(type(dofile("out.lua")) == "table", "out.lua did not load as a table")' && echo "$interp loads out.lua"
+          done
