@@ -288,6 +288,12 @@ local story = Story(my_story)
 ## Picotron
 *(documentation in progress)*
 
+## Known differences from ink
+
+- **Random numbers are not ink's.** `RANDOM`, `SEED_RANDOM` and `LIST_RANDOM` use Tinta's own generator. ink's C# runtime uses .NET `System.Random`, so the same seed gives different values. Output is repeatable within Tinta, but it will not match ink. Porting `System.Random` is not planned.
+- **Division and modulo by zero.** Integer `/` and `%` by zero raise an error, as they throw in C#. Float division by zero gives `Infinity` or `NaN`, as in C#.
+- **Float text** follows .NET Framework's `float.ToString()`: 7 significant digits, and scientific notation from `1E+07`. .NET 8 prints some values differently.
+
 ## Notably missing features
 
 - Global event broadcasts (e.g. whenever story continues)

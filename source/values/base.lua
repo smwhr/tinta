@@ -16,7 +16,7 @@ function BaseValue:BadCast(targetType)
 end
 
 function BaseValue:__tostring()
-    return inkutils.numberToString(self.value)
+    return inkutils.numberToString(self.value, self.valueType)
 end
 
 return BaseValue

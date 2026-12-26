@@ -16,14 +16,27 @@ function ink.isInteger(val)
     return f == 0
 end
 
--- Converts a value to text the way ink does: whole numbers print without a
--- fractional part (2.0 -> "2"). Lua 5.3+ tostring() gives "2.0" and Lua 5.1/LuaJIT
--- gives "2", so this keeps output identical across runtimes.
-function ink.numberToString(val)
-    if type(val) == "number" and val % 1 == 0 and val > -1e15 and val < 1e15 then
+-- Converts a value to text the way ink's C# runtime does, using .NET Framework's
+-- float.ToString() with invariant culture (verified on Windows PowerShell):
+--   * floats use 7 significant digits and E notation from 1E+07 upwards
+--     (2.0 -> "2", 1/3 -> "0.3333333", 1e7 -> "1E+07", 1e-5 -> "1E-05")
+--   * ints are 32-bit in ink, so they print as plain digits (20000000 -> "20000000")
+-- valueType is the Ink value type ("Int" or "Float"). Lua's tostring() differs on
+-- all of these, and on Lua 5.3+ prints "2.0", so this keeps output identical
+-- across runtimes.
+function ink.numberToString(val, valueType)
+    if type(val) ~= "number" then
+        return tostring(val)
+    end
+    -- %d needs an integral value; an Int can hold a fraction after a cast from Float
+    if valueType == "Int" and val % 1 == 0 then
         return string.format("%d", val)
     end
-    return tostring(val)
+    -- .NET prints these special floats as words (float division by zero is not an error)
+    if val ~= val then return "NaN" end
+    if val == math.huge then return "Infinity" end
+    if val == -math.huge then return "-Infinity" end
+    return string.upper(string.format("%.7g", val))
 end
 
 local elapsedTime = nil

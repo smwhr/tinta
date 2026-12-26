@@ -27,7 +27,7 @@ function FloatValue:Cast(newType)
     end
 
     if newType == "String" then
-        return StringValue(inkutils.numberToString(self.value))
+        return StringValue(inkutils.numberToString(self.value, self.valueType))
     end
 
     self:BadCast(newType)

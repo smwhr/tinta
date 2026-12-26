@@ -1,0 +1,6 @@
+Infinity
+NaN
+-Infinity
+
+DONE.
+

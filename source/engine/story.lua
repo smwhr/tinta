@@ -676,7 +676,7 @@ function Story:PerformLogicAndFlowControl(contentObj)
 
             local sb = {}
             for _, s in ipairs(contentStackForString) do
-                table.insert(sb, inkutils.numberToString(s.value))
+                table.insert(sb, tostring(s))
             end
             
             self.state:setInExpressionEvaluation(true)
